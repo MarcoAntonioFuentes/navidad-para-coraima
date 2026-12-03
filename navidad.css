@@ -438,15 +438,15 @@ footer{padding:24px 0;background:#151611;font-size:.83rem}
 .postcard-face{position:absolute;inset:0;isolation:isolate;overflow:hidden;border-radius:4px;backface-visibility:hidden;box-shadow:0 20px 42px #30241548}
 .postcard-front{background:radial-gradient(ellipse at bottom right,#ead6ae,transparent 70%),#fff5e0;color:#46392d;text-align:center}
 .postcard-front img,.postcard-front::before,.postcard-face::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.postcard-front img{inset:7% 7% auto;width:86%;height:34%;object-fit:cover;object-position:50% 0%;z-index:-1;border-radius:48% 48% 2px 2px / 65% 65% 2px 2px}
-.postcard-front::before{content:"";inset:42% 7% auto;width:86%;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,#a47b46,transparent)}
+.postcard-front img{inset:7% 7% auto;width:86%;height:45.87%;object-fit:contain;z-index:-1;border-radius:3px;box-shadow:0 5px 17px #46302126}
+.postcard-front::before{content:"";inset:55% 7% auto;width:86%;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,#a47b46,transparent)}
 .postcard-face::after{content:"";inset:3%;width:auto;height:auto;border:3px double #aa8256ad}
-.postcard-text{position:absolute;inset:46% 7% 6%}
-.postcard-greeting{font:italic 6.3cqw/1 var(--serif);color:#7d5740}
-.postcard-name{font:400 21.5cqw/.88 var(--serif);margin-top:3cqw;letter-spacing:-.035em;color:#364b40}
-.postcard-wish{font:400 3.8cqw/1.5 Georgia,serif;margin-top:4cqw}
-.postcard-from{font:italic 4cqw Georgia,serif;color:#794739;margin-top:4.5cqw}
-.postcard-date{display:block;margin-top:4cqw;font-size:2.45cqw;letter-spacing:.065em;font-weight:700;color:#796046}
+.postcard-text{position:absolute;inset:58% 7% 5%}
+.postcard-greeting{font:italic 5.6cqw/1 var(--serif);color:#7d5740}
+.postcard-name{font:400 17.5cqw/.88 var(--serif);margin-top:2cqw;letter-spacing:-.035em;color:#364b40}
+.postcard-wish{font:400 3.6cqw/1.5 Georgia,serif;margin-top:3cqw}
+.postcard-from{font:italic 3.6cqw Georgia,serif;color:#794739;margin-top:3cqw}
+.postcard-date{display:block;margin-top:3cqw;font-size:2.2cqw;letter-spacing:.065em;font-weight:700;color:#796046}
 .postcard-back{display:flex;flex-direction:column;justify-content:center;gap:4.5cqw;padding:13%;transform:rotateY(180deg);background:radial-gradient(ellipse at top,#fff4df,#ead6b1);color:#4e302b}
 .postcard-back::after{border-color:#a47852a8}
 .postcard-mark{font-size:6cqw;color:#99603c}
