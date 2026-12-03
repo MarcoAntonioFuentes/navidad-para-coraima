@@ -400,7 +400,7 @@ savePostcard.addEventListener('click', async () => {
     ink.fillText($('.postcard-from').textContent, 500, 1114, 860);
     ink.fillStyle = '#796046';
     ink.font = 'bold 22px system-ui, sans-serif';
-    ink.fillText($('.postcard-date').textContent, 500, 1186, 860);
+    ink.fillText($('.postcard-date').textContent, 500, 1166, 860);
 
     const image = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!image) throw new Error('No se pudo crear el PNG');

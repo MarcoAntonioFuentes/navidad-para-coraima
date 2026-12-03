@@ -446,7 +446,7 @@ footer{padding:24px 0;background:#151611;font-size:.83rem}
 .postcard-name{font:400 17.5cqw/.88 var(--serif);margin-top:2cqw;letter-spacing:-.035em;color:#364b40}
 .postcard-wish{font:400 3.6cqw/1.5 Georgia,serif;margin-top:3cqw}
 .postcard-from{font:italic 3.6cqw Georgia,serif;color:#794739;margin-top:3cqw}
-.postcard-date{display:block;margin-top:3cqw;font-size:2.2cqw;letter-spacing:.065em;font-weight:700;color:#796046}
+.postcard-date{display:block;margin-top:1cqw;font-size:2.2cqw;letter-spacing:.065em;font-weight:700;color:#796046}
 .postcard-back{display:flex;flex-direction:column;justify-content:center;gap:4.5cqw;padding:13%;transform:rotateY(180deg);background:radial-gradient(ellipse at top,#fff4df,#ead6b1);color:#4e302b}
 .postcard-back::after{border-color:#a47852a8}
 .postcard-mark{font-size:6cqw;color:#99603c}
