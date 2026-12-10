@@ -259,6 +259,11 @@ valueButtons.forEach((button, index) => {
     const note = $('#value-note');
     note.textContent = wishes[index];
     selectButton(valueButtons, index);
+    const scaleArt = $('.scale-art');
+    scaleArt.classList.remove('value-engaged');
+    void scaleArt.offsetWidth;
+    scaleArt.classList.add('value-engaged');
+    $$('[data-law-book]').forEach((book, position) => book.classList.toggle('law-book-lit', position === index));
     animateChange(note);
   });
 });
@@ -321,6 +326,99 @@ verseButtons.forEach((button, index) => {
 $('#verse-prev').addEventListener('click', () => showVerse(verseIndex - 1));
 $('#verse-next').addEventListener('click', () => showVerse(verseIndex + 1));
 
+function wrapCanvasText(ink, text, width) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(/\s+/)) {
+    const candidate = line ? line + ' ' + word : word;
+    if (line && ink.measureText(candidate).width > width) {
+      lines.push(line);
+      line = word;
+    } else line = candidate;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+const saveVerse = $('.save-verse');
+saveVerse.addEventListener('click', async () => {
+  const verse = verses[verseIndex];
+  const status = $('.verse-save-status');
+  saveVerse.disabled = true;
+  status.textContent = 'Preparando tus palabras para guardar…';
+  try {
+    await document.fonts.ready;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ink = canvas.getContext('2d');
+    const glow = ink.createRadialGradient(540, 480, 80, 540, 600, 1000);
+    glow.addColorStop(0, '#34493a');
+    glow.addColorStop(1, '#172a23');
+    ink.fillStyle = glow;
+    ink.fillRect(0, 0, 1080, 1440);
+    ink.strokeStyle = '#b99a6b';
+    ink.lineWidth = 2;
+    ink.strokeRect(40, 40, 1000, 1360);
+    ink.lineWidth = 1;
+    ink.strokeRect(48, 48, 984, 1344);
+    ink.textAlign = 'center';
+    ink.textBaseline = 'top';
+    ink.fillStyle = '#edcf98';
+    ink.font = 'italic 108px "Instrument Serif", Georgia, serif';
+    ink.fillText('C', 540, 105);
+    ink.font = '600 22px system-ui, sans-serif';
+    ink.fillText('PARA CORAIMA', 540, 235);
+    ink.font = 'italic 44px "Instrument Serif", Georgia, serif';
+    ink.fillText('Palabras para tu camino', 540, 280);
+    for (const y of [348, 1150]) {
+      ink.beginPath();
+      ink.moveTo(230, y);
+      ink.lineTo(850, y);
+      ink.stroke();
+    }
+    let fontSize = 68;
+    let lines;
+    do {
+      ink.font = fontSize + 'px "Instrument Serif", Georgia, serif';
+      lines = wrapCanvasText(ink, '«' + verse.quote + '»', 820);
+      if (lines.length * fontSize * 1.17 <= 570 || fontSize <= 46) break;
+      fontSize -= 2;
+    } while (true);
+    ink.fillStyle = '#fff0d8';
+    const top = 390 + (570 - lines.length * fontSize * 1.17) / 2;
+    lines.forEach((line, index) => ink.fillText(line, 540, top + index * fontSize * 1.17));
+    ink.fillStyle = '#edcf98';
+    ink.font = '500 30px system-ui, sans-serif';
+    ink.fillText(verse.reference, 540, 1026);
+    ink.fillStyle = '#d3c5aa';
+    ink.font = '20px system-ui, sans-serif';
+    ink.fillText('Reina-Valera Antigua', 540, 1076);
+    ink.fillStyle = '#f2d8ac';
+    ink.font = 'italic 38px "Instrument Serif", Georgia, serif';
+    ink.fillText('Que Dios guíe tus pasos.', 540, 1204);
+    ink.font = '22px system-ui, sans-serif';
+    ink.fillText('Navidad · 25 de diciembre de 2026', 540, 1270);
+    ink.font = '20px system-ui, sans-serif';
+    ink.fillText('Con cariño, Marco', 540, 1320);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('No se pudo crear la tarjeta');
+    const url = URL.createObjectURL(blob);
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'Palabras para Coraima.png';
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    status.textContent = 'Tarjeta lista con ' + verse.reference + '.';
+  } catch {
+    status.textContent = 'No se pudo guardar la tarjeta. Puedes volver a intentarlo.';
+  } finally {
+    saveVerse.disabled = false;
+  }
+});
+
 const treeScene = $('.wish-tree-scene');
 const treeOrnaments = $$('.tree-ornament');
 const treeWishes = [
@@ -328,10 +426,22 @@ const treeWishes = [
   ['Valentía para seguir', 'Que en los días exigentes de Derecho puedas reconocer cuánto has avanzado y tengas fuerzas para dar el siguiente paso.'],
   ['Alegría en lo cotidiano', 'Que encuentres tiempo para reír con los tuyos, descansar y disfrutar de las pequeñas cosas que Dios te regala.']
 ];
+for (let index = 0; index < 12; index += 1) {
+  const mote = document.createElement('i');
+  mote.style.setProperty('--mote-x', (16 + index * 17 % 70) + '%');
+  mote.style.setProperty('--mote-y', (28 + index * 13 % 57) + '%');
+  mote.style.setProperty('--mote-delay', -(index * .43) + 's');
+  $('.tree-motes').append(mote);
+}
 treeOrnaments.forEach((ornament) => {
   ornament.addEventListener('click', () => {
     const lit = ornament.getAttribute('aria-pressed') !== 'true';
     ornament.setAttribute('aria-pressed', String(lit));
+    ornament.classList.remove('ornament-wake');
+    if (lit) {
+      void ornament.offsetWidth;
+      ornament.classList.add('ornament-wake');
+    }
     const illuminated = treeOrnaments.filter((item) => item.getAttribute('aria-pressed') === 'true');
     const current = lit ? ornament : illuminated.at(-1);
     const [title, wish] = current ? treeWishes[Number(current.dataset.wish)] : ['Para el año que viene', ''];
@@ -521,6 +631,22 @@ $('.welcome-link').addEventListener('click', () => {
 $$('.paper > p').forEach((paragraph, index) => paragraph.style.setProperty('--paragraph', String(index)));
 $('.letter-envelope').addEventListener('toggle', (event) => {
   $('.letter-section').classList.toggle('letter-reading', event.currentTarget.open);
+  $('.read-letter').hidden = !event.currentTarget.open;
+});
+const letterReader = $('.letter-reader');
+$('.read-letter').addEventListener('click', () => {
+  const paper = $('.letter-envelope .paper').cloneNode(true);
+  paper.removeAttribute('aria-labelledby');
+  paper.setAttribute('aria-label', 'Carta de Marco para Coraima');
+  paper.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+  $('.reader-content').replaceChildren(paper);
+  letterReader.showModal();
+});
+letterReader.addEventListener('close', () => $('.reader-content').replaceChildren());
+letterReader.addEventListener('click', (event) => {
+  if (event.target !== letterReader) return;
+  const bounds = letterReader.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) letterReader.close();
 });
 
 prepareTitle($('h1'), true);

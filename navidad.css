@@ -778,3 +778,62 @@ footer{padding-bottom:100px}
   .verse-ribbon{width:25px;height:64px;right:22px}
   .letter-envelope[open] .envelope-peek{font-size:1rem}
 }
+
+/* A quieter reading space and small keepsakes within the existing chapters. */
+.read-letter{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:0 17px;background:#ecd0a01a;color:#f4d8ab;border:1px solid #d5ad7780;border-radius:3px;font-size:.875rem;font-weight:600}
+.read-letter[hidden]{display:none}
+.read-letter:hover{background:#ecd0a02b;border-color:#edcf98}
+.letter-reader{width:min(820px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:16px 22px 28px;border:3px double #ad8758;background:#fff3dd;color:#382b24;overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 100px #08060580}
+.letter-reader::backdrop{background:#110d13d9;backdrop-filter:blur(9px)}
+.reader-toolbar{position:sticky;z-index:3;top:-16px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0;padding:12px 0;background:#fff3ddf5;border-bottom:1px solid #b9946759}
+.reader-toolbar>span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#7c5441}
+.reader-close{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;padding:0;border:1px solid #9b715279;border-radius:50%;background:transparent;color:#623f34;font-size:1.75rem;line-height:1}
+.reader-close:hover{background:#ecd8b6}
+.letter-reader .paper{border:0;box-shadow:none;background:transparent;padding:clamp(22px,5vw,48px) clamp(7px,3vw,35px);max-width:710px;margin:auto}
+.letter-reader .paper::after{display:none}
+.letter-reader .paper>p{font-size:1.0625rem;line-height:1.85;margin-top:20px;animation:none!important;opacity:1;translate:0 0}
+.letter-reader .paper h3{font-size:clamp(2.9rem,6vw,4.5rem);margin-block:30px 24px}
+.letter-reader .paper .signature{font:italic 1.75rem/1.2 var(--serif);margin-top:30px}
+.letter-reader .signature>span{clip-path:none!important;animation:none!important;font-size:3.1rem}
+html:has(.letter-reader[open]),html:has(.viewer[open]){overflow:hidden;scrollbar-gutter:stable}
+.scale-art .scale{z-index:1}
+.justice-books{position:absolute;left:18%;right:18%;bottom:5%;display:grid;gap:4px;rotate:-1.5deg;perspective:800px}
+.justice-books>span{display:block;padding:6px 12px;border:1px solid #cfaa6f80;border-radius:3px 6px 6px 3px;box-shadow:2px 3px 0 #1d121666;background:linear-gradient(90deg,#9e6b4c3b,transparent 10%,transparent 90%,#bc8c6644),#4d2b32;color:#e5c99f;font-size:clamp(.6rem,1vw,.75rem);letter-spacing:.14em;line-height:1.2;text-align:center;text-transform:uppercase;transition:box-shadow .5s,border-color .5s,background .5s;min-height:25px}
+.justice-books>span:nth-child(1){margin-left:7%;margin-right:-4%}
+.justice-books>span:nth-child(2){background-color:#69513a;margin-left:-3%;margin-right:3%}
+.justice-books>span:nth-child(3){background-color:#273b32}
+.justice-books>span.law-book-lit{border-color:#f4d49c;box-shadow:0 0 18px #edc98c2e,2px 3px 0 #1d121666;color:#fff0d7}
+.scale-art.value-engaged .beam{animation:scale-settle 1.5s cubic-bezier(.3,.65,.25,1) both}
+@keyframes scale-settle{0%{transform:rotate(-7deg)}28%{transform:rotate(5deg)}52%{transform:rotate(-3deg)}76%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
+.motion-off .scale-art.value-engaged .beam{animation:none;transform:none}
+.verse-keepsake{margin-top:19px;padding-top:18px;border-top:1px dashed #a780555c}
+.save-verse{display:inline-flex;min-height:46px;align-items:center;padding:0 16px;background:#344a3b;color:#fff0d7;border:1px solid #344a3b;border-radius:3px;font-size:.875rem;font-weight:600;transition:background .2s,translate .2s}
+.save-verse:hover{background:#253d2d;translate:0 -1px}
+.save-verse:disabled{opacity:.65;cursor:wait;translate:0 0}
+.verse-keepsake>p{font-size:.8125rem;color:#71533e;line-height:1.5;margin-top:9px}
+.verse-save-status:empty{display:none}
+.tree-ornament{background:radial-gradient(circle at 29% 23%,#f7e0ad69 0%,#b08d4955 15%,#283d29 52%,#13261e 100%);box-shadow:inset -5px -6px 14px #08161085,inset 3px 3px 8px #f5d09430,0 0 0 4px #efc47d24,0 8px 16px #111815a0}
+.tree-ornament::before{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:7px;border:1px solid #e0bd81;border-radius:3px 3px 0 0;background:#9a783f;box-shadow:0 -2px 0 1px #15302680}
+.tree-ornament>span{text-shadow:0 1px 3px #172617}
+.tree-ornament:hover{background:radial-gradient(circle at 29% 23%,#fff0cc99 0%,#b3965d88 15%,#3e5a37 52%,#1c3025 100%)}
+.tree-ornament[aria-pressed="true"]{background:radial-gradient(circle at 30% 24%,#fffbed,#f6d18c 31%,#b58846 70%,#70562c);color:#58391f;box-shadow:inset -4px -5px 9px #7a512842,inset 3px 3px 8px #fff4c7,0 0 0 4px #ffdb8b40,0 0 37px #ffc575a6}
+.tree-ornament[aria-pressed="true"]>span{text-shadow:0 1px 1px #fff3d0}
+.tree-ornament.ornament-wake::after{content:"";position:absolute;inset:-7px;border:1px solid #ffe5af;border-radius:50%;pointer-events:none;animation:ornament-ring 1s ease-out both}
+@keyframes ornament-ring{from{scale:.8;opacity:.9}to{scale:1.9;opacity:0}}
+.tree-motes{position:absolute;inset:0;pointer-events:none;transform:translateZ(22px)}
+.tree-motes i{position:absolute;left:var(--mote-x);top:var(--mote-y);width:3px;height:3px;border-radius:50%;background:#ffe2a3;box-shadow:0 0 11px 2px #ffd494;opacity:0}
+.tree-motes i:nth-child(3n){width:2px;height:2px}
+.js-motion .tree-lit .tree-motes i{animation:tree-mote 5s var(--mote-delay) ease-out infinite}
+@keyframes tree-mote{0%{opacity:0;translate:0 8px}28%{opacity:.8}100%{opacity:0;translate:12px -55px}}
+.motion-off .tree-motes,.motion-off .ornament-wake::after{display:none}
+.viewer::backdrop{backdrop-filter:blur(8px)}
+.viewer{border-radius:5px;box-shadow:0 25px 100px #080c08a6}
+.viewer-close{background:#263e2ff5}
+@media(max-width:820px){
+  .justice-books{left:16%;right:16%;bottom:2%}
+  .justice-books>span{padding-block:5px;min-height:22px;font-size:.625rem}
+  .letter-reader{padding:12px 15px 20px}
+  .reader-toolbar{top:-12px}
+  .reader-toolbar>span{max-width:210px;font-size:.6875rem;line-height:1.5;letter-spacing:.07em}
+  .letter-reader .paper>p{font-size:1rem;line-height:1.85}
+}
