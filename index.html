@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261209-paz">
-  <script defer src="navidad.js?v=20261209-paz"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261209-acabado">
+  <script defer src="navidad.js?v=20261209-acabado"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" loop></audio>
@@ -121,6 +121,7 @@
 
   <section id="estrellas" class="section starlight" aria-labelledby="stars-title">
     <div class="wrap stars-layout">
+      <h2 id="stars-title" class="stars-heading reveal">Gratitud, <em>ánimo y fe</em></h2>
       <div class="star-map reveal" role="group" aria-label="Tres estrellas con mensajes">
         <svg class="constellation" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path data-constellation="0" pathLength="1" d="M18 16 Q59 4 92 41"/><path data-constellation="1" pathLength="1" d="M92 41 Q92 80 25 84"/><path data-constellation="2" pathLength="1" d="M25 84 Q-6 56 18 16"/><g class="constellation-points"><circle cx="49" cy="13" r=".6"/><circle cx="78" cy="27" r=".7"/><circle cx="82" cy="66" r=".6"/><circle cx="54" cy="81" r=".8"/><circle cx="11" cy="61" r=".7"/><circle cx="10" cy="37" r=".6"/></g></svg>
         <div class="star-orbit" aria-hidden="true"></div>
@@ -132,7 +133,6 @@
         <button class="star-choice star-third" type="button" data-star="2" aria-pressed="false"><span aria-hidden="true">✦</span> Fe</button>
       </div>
       <div class="stars-copy reveal">
-        <h2 id="stars-title">Gratitud, <em>ánimo y fe</em></h2>
         <div class="star-message" aria-live="polite" aria-atomic="true">
           <h3 id="star-title">Tres estrellas para ti</h3>
           <p id="star-note">Toca una estrella para leer su mensaje.</p>
@@ -149,7 +149,6 @@
         <h2>Una carta <em>de Navidad</em></h2>
         <span class="letter-flourish" aria-hidden="true">✧</span>
         <p class="letter-caption">Para leer sin prisa, en una fecha que nos invita a agradecer.</p>
-        <button class="read-letter" type="button" hidden>Leer con calma</button>
       </div>
       <details class="letter-envelope">
         <summary class="envelope-control">
@@ -167,6 +166,7 @@
             <span class="envelope-close-label">Cerrar la carta <span aria-hidden="true">↑</span></span>
           </span>
         </summary>
+        <button class="read-letter" type="button" hidden>Leer con calma</button>
         <article class="paper" aria-labelledby="letter-title">
           <div class="paper-top"><time class="kicker" datetime="2026-12-25">25 de diciembre de 2026</time><span aria-hidden="true">✦</span></div>
           <h3 id="letter-title">Querida Coraima,</h3>

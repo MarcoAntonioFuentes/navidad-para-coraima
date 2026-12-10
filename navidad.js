@@ -62,7 +62,7 @@ stars.forEach((button, index) => {
     button.classList.add('star-burst');
     animateChange(panel);
     const bounds = panel.getBoundingClientRect();
-    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+    if (matchMedia('(max-width: 820px)').matches && (bounds.top < 0 || bounds.bottom > window.innerHeight)) {
       panel.scrollIntoView({ block: 'nearest' });
     }
   });
@@ -143,6 +143,11 @@ function showPhoto(index) {
   $('#photo-note').textContent = memory.note;
   $('#photo-count').textContent = counter(photoIndex, photos.length);
   selectButton(photoButtons, photoIndex);
+  const filmstrip = button.parentElement;
+  if (filmstrip.scrollWidth > filmstrip.clientWidth) {
+    const position = button.getBoundingClientRect().left - filmstrip.getBoundingClientRect().left + filmstrip.scrollLeft;
+    filmstrip.scrollTo({left: position - (filmstrip.clientWidth - button.clientWidth) / 2, behavior: document.documentElement.classList.contains('motion-off') ? 'instant' : 'smooth'});
+  }
   animateChange(photo);
   animateChange($('#photo-title'));
   if (viewer.open) updateViewer();
