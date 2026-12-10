@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261210-lacre">
-  <script defer src="navidad.js?v=20261210-lacre"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261210-album">
+  <script defer src="navidad.js?v=20261210-album"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" autoplay loop></audio>
@@ -93,6 +93,7 @@
           <button class="stage" type="button" aria-label="Ver foto en grande" aria-haspopup="dialog">
             <span class="print-echo print-echo-left" aria-hidden="true"><img src="recuerdo-7.jpg" alt="" loading="lazy"></span>
             <span class="print-echo print-echo-right" aria-hidden="true"><img src="recuerdo-2.jpg" alt="" loading="lazy"></span>
+            <img class="departing-print" alt="" aria-hidden="true" hidden>
             <img id="photo" src="recuerdo-1.jpg" alt="Retrato al sol en un parque">
             <span class="expand" aria-hidden="true">⤢</span>
           </button>
@@ -106,7 +107,7 @@
         <button class="play-album" type="button"><span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Reproducir recuerdos</span></button>
         <span class="album-timer" aria-hidden="true"><i></i></span>
       </div>
-      <div class="filmstrip reveal" aria-label="Elegir una foto">
+      <div class="filmstrip reveal" role="group" aria-label="Elegir una foto">
         <button type="button" data-photo="0" aria-label="Una tarde al sol" aria-pressed="true"><img src="recuerdo-1.jpg" alt=""></button>
         <button type="button" data-photo="1" aria-label="Sonrisas en las escaleras" aria-pressed="false"><img src="recuerdo-2.jpg" alt=""></button>
         <button type="button" data-photo="2" aria-label="Un momento juntos" aria-pressed="false"><img src="recuerdo-3.jpg" alt=""></button>
@@ -209,7 +210,7 @@
         <p class="kicker">Reina-Valera Antigua</p>
         <h2>Palabras para <em>cada momento</em></h2>
         <p>Elige lo que necesites recordar hoy.</p>
-        <div class="verse-topics" aria-label="Temas de los versículos">
+        <div class="verse-topics" role="group" aria-label="Temas de los versículos">
           <button data-verse="0" type="button" aria-pressed="false">La Navidad</button>
           <button data-verse="1" type="button" aria-pressed="true">Tu valor</button>
           <button data-verse="2" type="button" aria-pressed="false">Tu historia</button>
@@ -221,18 +222,17 @@
       </div>
       <div class="verse-book reveal">
         <span class="verse-ribbon" aria-hidden="true">✧</span>
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <div class="verse-page" aria-live="polite" aria-atomic="true">
-          <blockquote id="verse-text">«Porque en mis ojos fuiste de grande estima, fuiste honorable, y yo te amé […]»</blockquote>
-          <a class="kicker verse-reference" id="verse-ref" href="https://www.biblegateway.com/passage/?search=Isa%C3%ADas+43&version=RVA" target="_blank" rel="noopener">Isaías 43:4 ↗</a>
-          <p id="verse-note">Dios le recordó a Israel cuánto lo amaba. Que estas palabras también te recuerden que tu valor va mucho más allá de una nota o un logro.</p>
-        </div>
         <div class="verse-controls">
           <button class="round" id="verse-prev" type="button" aria-label="Versículo anterior">←</button>
           <span class="kicker" id="verse-count">02 / 07</span>
           <button class="round" id="verse-next" type="button" aria-label="Siguiente versículo">→</button>
         </div>
-        <div class="verse-keepsake"><button class="save-verse" type="button" aria-describedby="verse-save-note">Guardar este versículo</button><p id="verse-save-note">Una tarjeta para recordar estas palabras.</p><p class="verse-save-status" role="status"></p></div>
+        <div class="verse-page" aria-live="polite" aria-atomic="true">
+          <blockquote id="verse-text">«Porque en mis ojos fuiste de grande estima, fuiste honorable, y yo te amé […]»</blockquote>
+          <a class="kicker verse-reference" id="verse-ref" href="https://www.biblegateway.com/passage/?search=Isa%C3%ADas+43&version=RVA" target="_blank" rel="noopener">Isaías 43:4 ↗</a>
+          <p id="verse-note">Dios le recordó a Israel cuánto lo amaba. Que estas palabras también te recuerden que tu valor va mucho más allá de una nota o un logro.</p>
+        </div>
+        <div class="verse-keepsake"><button class="save-verse" type="button">Guardar este versículo</button><p class="verse-save-status" role="status"></p></div>
       </div>
     </div>
   </section>

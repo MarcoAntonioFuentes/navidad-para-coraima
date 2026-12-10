@@ -145,6 +145,7 @@ const photos = [
 
 const photoButtons = $$('[data-photo]');
 const photo = $('#photo');
+const photoStage = $('.stage');
 const viewer = $('.viewer');
 const viewerImage = $('#viewer-image');
 let photoIndex = 0;
@@ -156,14 +157,24 @@ function updateViewer() {
 }
 
 function showPhoto(index) {
-  photoIndex = cycle(index, photos.length);
+  const next = cycle(index, photos.length);
+  if (next === photoIndex) return;
+  const step = index > photoIndex ? 1 : -1;
+  photoStage.style.setProperty('--turn', String(step));
+  const outgoing = $('.departing-print');
+  outgoing.hidden = viewer.open || !photoStage.classList.contains('photo-in-view') || document.documentElement.classList.contains('motion-off');
+  if (!outgoing.hidden) {
+    outgoing.src = photo.src;
+    outgoing.style.rotate = photo.style.getPropertyValue('--print-angle') || '-.85deg';
+    animateChange(outgoing);
+  }
+  photoIndex = next;
   const memory = photos[photoIndex];
   const button = photoButtons[photoIndex];
   photo.src = button.querySelector('img').src;
   $('.print-echo-left img').src = photoButtons[cycle(photoIndex - 1, photos.length)].querySelector('img').src;
   $('.print-echo-right img').src = photoButtons[cycle(photoIndex + 1, photos.length)].querySelector('img').src;
   photo.style.setProperty('--print-angle', (photoIndex % 2 ? .85 : -.85) + 'deg');
-  $('.stage-wrap').style.setProperty('--album-image', 'url("' + photo.src + '")');
   photo.alt = memory.alt;
   $('#photo-title').textContent = button.getAttribute('aria-label');
   $('#photo-note').textContent = memory.note;
@@ -240,7 +251,6 @@ for (const scope of ['photo', 'viewer']) {
   $('#' + scope + '-prev').addEventListener('click', () => choosePhoto(photoIndex - 1));
   $('#' + scope + '-next').addEventListener('click', () => choosePhoto(photoIndex + 1));
 }
-const photoStage = $('.stage');
 let touchStart;
 let didSwipe = false;
 photoStage.addEventListener('pointerdown', (event) => {
@@ -339,7 +349,11 @@ const verses = [
 const verseButtons = $$('[data-verse]');
 let verseIndex = 1;
 function showVerse(index) {
-  verseIndex = cycle(index, verses.length);
+  const next = cycle(index, verses.length);
+  if (next === verseIndex) return;
+  $('.verse-page').style.setProperty('--turn', index > verseIndex ? '1' : '-1');
+  verseIndex = next;
+  $('.verse-save-status').textContent = '';
   const verse = verses[verseIndex];
   const reference = $('#verse-ref');
   $('#verse-text').textContent = '«' + verse.quote + '»';
@@ -352,7 +366,13 @@ function showVerse(index) {
   animateChange($('.verse-page'));
 }
 verseButtons.forEach((button, index) => {
-  button.addEventListener('click', () => showVerse(index));
+  button.addEventListener('click', (event) => {
+    showVerse(index);
+    if (event.detail > 0 && matchMedia('(max-width: 820px)').matches) {
+      const reduceMotion = document.documentElement.classList.contains('motion-off');
+      $('.verse-book').scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+    }
+  });
 });
 $('#verse-prev').addEventListener('click', () => showVerse(verseIndex - 1));
 $('#verse-next').addEventListener('click', () => showVerse(verseIndex + 1));
@@ -437,12 +457,12 @@ saveVerse.addEventListener('click', async () => {
     const url = URL.createObjectURL(blob);
     const download = document.createElement('a');
     download.href = url;
-    download.download = 'Palabras para Coraima.png';
+    download.download = verse.reference.replace(':', '-') + ' - Para Coraima.png';
     document.body.append(download);
     download.click();
     download.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    status.textContent = 'Tarjeta lista con ' + verse.reference + '.';
+    if (verse === verses[verseIndex]) status.textContent = 'Tarjeta lista con ' + verse.reference + '.';
   } catch {
     status.textContent = 'No se pudo guardar la tarjeta. Puedes volver a intentarlo.';
   } finally {
