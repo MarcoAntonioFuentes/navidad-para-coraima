@@ -21,19 +21,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261202-familia">
-  <script defer src="navidad.js?v=20261202-familia"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261209-luz">
+  <script defer src="navidad.js?v=20261209-luz"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" loop></audio>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="hero" id="inicio">
-  <div class="scene" aria-hidden="true"><div class="library"></div></div>
+  <div class="scene" aria-hidden="true"><div class="library"></div><div class="scene-reflection"></div><div class="scene-caption"><span>Fe · paz · gratitud</span><p>Que lo hermoso<br>también esté en lo sencillo.</p></div></div>
   <div class="shimmer" aria-hidden="true"></div>
   <div class="library-glow" aria-hidden="true"></div>
   <div class="snow" aria-hidden="true"></div>
   <div class="hero-frame" aria-hidden="true"></div>
+  <div class="christmas-pendants" aria-hidden="true"><span class="pendant pendant-star">✧</span><span class="pendant pendant-orb"></span><span class="pendant pendant-small"></span></div>
   <nav class="wrap nav" aria-label="Navegación principal">
     <a class="brand" href="#inicio"><span aria-hidden="true">✦</span> Navidad para Coraima</a>
     <div class="nav-links"><a href="#recuerdos">Recuerdos</a><a href="#estrellas">Estrellas</a><a href="#carta">Carta</a><a href="#versiculos">Versículos</a><a href="#bendicion">Bendición</a></div>
@@ -59,9 +60,14 @@
 <main id="contenido">
   <section class="section welcome" id="para-ti" aria-labelledby="welcome-title">
     <div class="wrap welcome-layout">
-      <figure class="welcome-photo reveal">
-        <div><img src="recuerdo-1.jpg" alt="Coraima en el parque, en una tarde soleada" loading="lazy"></div>
-      </figure>
+      <div class="welcome-memories reveal">
+        <figure class="welcome-photo">
+          <div><img src="recuerdo-1.jpg" alt="Coraima en el parque, en una tarde soleada" loading="lazy"></div>
+          <figcaption>Pequeños momentos, grandes recuerdos.</figcaption>
+        </figure>
+        <figure class="family-inset"><img src="recuerdo-5.jpg" alt="Coraima y su familia juntos en el césped, con globos azules" loading="lazy"><figcaption>La alegría de compartir.</figcaption></figure>
+        <span class="memory-spark" aria-hidden="true">✦</span>
+      </div>
       <div class="welcome-copy reveal">
         <p class="kicker">Para Coraima</p>
         <h2 id="welcome-title">Un saludo <em>de Navidad</em></h2>
@@ -107,6 +113,7 @@
         <button type="button" data-photo="5" aria-label="Cuando eras pequeña" aria-pressed="false"><img src="recuerdo-6.jpg" alt=""></button>
         <button type="button" data-photo="6" aria-label="Al caer la tarde" aria-pressed="false"><img src="recuerdo-7.jpg" alt=""></button>
       </div>
+      <p class="album-hint">Desliza las fotos y vuelve a los momentos que te hagan sonreír.</p>
     </div>
   </section>
 
@@ -136,6 +143,8 @@
       <div class="letter-intro reveal">
         <p class="kicker">De Marco, para ti</p>
         <h2>Una carta <em>de Navidad</em></h2>
+        <span class="letter-flourish" aria-hidden="true">✧</span>
+        <p class="letter-caption">Para leer sin prisa, en una fecha que nos invita a agradecer.</p>
       </div>
       <details class="letter-envelope">
         <summary class="envelope-control">
@@ -278,16 +287,24 @@
         </div>
       </figure>
       <div class="keepsake-copy reveal">
+        <p class="kicker keepsake-kicker">Un recuerdo de esta Navidad</p>
         <h2 id="postal-title">Una postal <em>para ti</em></h2>
+        <p class="keepsake-description">Que nunca falten las risas compartidas, los abrazos en casa y la paz de Jesús entre los tuyos.</p>
+        <div class="keepsake-wishes"><span><i aria-hidden="true">✧</i> Paz en tu hogar</span><span><i aria-hidden="true">✧</i> Fe para tu camino</span><span><i aria-hidden="true">✧</i> Esperanza para mañana</span></div>
         <div class="postcard-actions">
           <button type="button" class="flip-postcard" aria-pressed="false" aria-controls="postal-tarjeta">Ver el reverso</button>
-          <button type="button" class="save-postcard">Guardar portada <span aria-hidden="true">↓</span></button>
+          <button type="button" class="save-postcard">Guardar portada</button>
         </div>
         <p class="postcard-status" role="status"></p>
       </div>
     </div>
   </section>
 </main>
+<nav class="journey-nav" aria-label="Accesos durante la lectura">
+  <a class="journey-monogram" href="#inicio" aria-label="Volver al inicio">C</a>
+  <a href="#recuerdos">Recuerdos</a><a href="#carta">Carta</a><a href="#postal">Postal</a>
+  <button class="journey-sound" type="button" aria-label="Música de Navidad" aria-pressed="false" title="Reproducir En Lo Alto Gloria"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+</nav>
 <footer><div class="wrap footer-layout"><p>Feliz Navidad, Coraima <span aria-hidden="true">✦</span> Marco</p><a href="#inicio">Volver al inicio ↑</a></div></footer>
 <dialog class="viewer" aria-label="Foto en grande">
   <form method="dialog"><button type="submit" class="round viewer-close" aria-label="Cerrar foto">×</button></form>

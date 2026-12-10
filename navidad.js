@@ -66,8 +66,10 @@ christmasSong.volume = .55;
 
 function updateMusicControl() {
   const playing = !christmasSong.paused;
-  soundButton.setAttribute('aria-pressed', String(playing));
-  soundButton.title = playing ? 'Pausar En Lo Alto Gloria' : 'Reproducir En Lo Alto Gloria';
+  for (const control of [soundButton, $('.journey-sound')]) {
+    control.setAttribute('aria-pressed', String(playing));
+    control.title = playing ? 'Pausar En Lo Alto Gloria' : 'Reproducir En Lo Alto Gloria';
+  }
 }
 
 function playChristmasSong() {
@@ -78,7 +80,7 @@ function playChristmasSong() {
 }
 
 function playOnFirstClick(event) {
-  if (!event.isTrusted || soundButton.contains(event.target)) return;
+  if (!event.isTrusted || event.target.closest('.sound-button, .journey-sound')) return;
   playChristmasSong();
 }
 
@@ -88,11 +90,13 @@ christmasSong.addEventListener('play', () => {
   updateMusicControl();
 });
 christmasSong.addEventListener('pause', updateMusicControl);
-soundButton.addEventListener('click', () => {
-  document.removeEventListener('click', playOnFirstClick, true);
-  if (christmasSong.paused) playChristmasSong();
-  else christmasSong.pause();
-});
+for (const control of [soundButton, $('.journey-sound')]) {
+  control.addEventListener('click', () => {
+    document.removeEventListener('click', playOnFirstClick, true);
+    if (christmasSong.paused) playChristmasSong();
+    else christmasSong.pause();
+  });
+}
 playChristmasSong();
 
 const photos = [
@@ -122,6 +126,7 @@ function showPhoto(index) {
   const memory = photos[photoIndex];
   const button = photoButtons[photoIndex];
   photo.src = button.querySelector('img').src;
+  $('.stage-wrap').style.setProperty('--album-image', 'url("' + photo.src + '")');
   photo.alt = memory.alt;
   $('#photo-title').textContent = button.getAttribute('aria-label');
   $('#photo-note').textContent = memory.note;
@@ -538,7 +543,7 @@ const photoVisibility = new IntersectionObserver((entries) => {
     entry.target.classList.toggle('photo-in-view', entry.isIntersecting);
   }
 }, { threshold: .2 });
-for (const frame of [photoStage, welcomePhoto, $('.star-portrait'), treeFrame]) {
+for (const frame of [photoStage, welcomePhoto, $('.family-inset'), postcard, $('.star-portrait'), treeFrame]) {
   photoVisibility.observe(frame);
 }
 
@@ -590,3 +595,34 @@ function updateProgress() {
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
+
+// Keep the current chapter and music controls within reach during the visit.
+const journey = $('.journey-nav');
+const journeyLinks = $$('.journey-nav a');
+const journeyVisibility = new IntersectionObserver(([entry]) => {
+  journey.classList.toggle('journey-visible', entry.intersectionRatio < .1);
+}, { threshold: [0, .1] });
+journeyVisibility.observe(hero);
+const chapterVisibility = new IntersectionObserver((entries) => {
+  const active = entries.find((entry) => entry.isIntersecting);
+  if (!active) return;
+  for (const link of journeyLinks) {
+    if (link.hash === '#' + active.target.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+$$('main section[id]').forEach((section) => chapterVisibility.observe(section));
+
+function resetPostcardTilt() {
+  postcard.style.removeProperty('--card-x');
+  postcard.style.removeProperty('--card-y');
+}
+postcard.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse' || root.classList.contains('motion-off')) return;
+  const bounds = postcard.getBoundingClientRect();
+  postcard.style.setProperty('--card-x', ((event.clientY - bounds.top) / bounds.height - .5) * -5 + 'deg');
+  postcard.style.setProperty('--card-y', ((event.clientX - bounds.left) / bounds.width - .5) * 7 + 'deg');
+});
+postcard.addEventListener('pointerleave', resetPostcardTilt);
+motionButton.addEventListener('click', resetPostcardTilt);
+motionPreference.addEventListener('change', resetPostcardTilt);
