@@ -522,31 +522,54 @@ savePostcard.addEventListener('click', async () => {
   status.textContent = 'Preparando la postal…';
   try {
     const artwork = $('.postcard-front img');
-    await artwork.decode();
+    await Promise.all([artwork.decode(), document.fonts.ready]);
     const canvas = document.createElement('canvas');
     canvas.width = 1000;
     canvas.height = 1250;
     const ink = canvas.getContext('2d');
     ink.fillStyle = '#fff5e0';
     ink.fillRect(0, 0, canvas.width, canvas.height);
+    const mat = ink.createLinearGradient(0, 0, 1000, 680);
+    mat.addColorStop(0, '#375745');
+    mat.addColorStop(.65, '#203a30');
+    mat.addColorStop(1, '#304b3e');
+    ink.fillStyle = mat;
+    ink.fillRect(0, 0, 1000, 712.5);
+    ink.strokeStyle = '#fbdf9e12';
+    ink.lineWidth = 1;
+    ink.beginPath();
+    for (let x = -713; x < 1000; x += 22) {
+      ink.moveTo(x, 0);
+      ink.lineTo(x + 712.5, 712.5);
+    }
+    ink.stroke();
     ink.drawImage(artwork, 70, 87.5, 860, 573.33);
+    ink.strokeStyle = '#e8c990';
+    ink.lineWidth = 2;
+    ink.strokeRect(60, 77.5, 880, 593.33);
     ink.strokeStyle = '#aa8256ad';
     ink.lineWidth = 2;
     ink.strokeRect(30, 37, 940, 1176);
     ink.strokeRect(36, 43, 928, 1164);
-    ink.beginPath();
-    ink.moveTo(170, 687.5);
-    ink.lineTo(830, 687.5);
-    ink.stroke();
+    ink.fillStyle = '#ac8952';
+    ink.fillRect(0, 710, 1000, 4);
+    ink.save();
+    ink.translate(500, 712);
+    ink.rotate(Math.PI / 4);
+    ink.fillStyle = '#faf0dc';
+    ink.fillRect(-16, -16, 32, 32);
+    ink.fillStyle = '#bda06b';
+    ink.fillRect(-10, -10, 20, 20);
+    ink.restore();
 
     ink.textBaseline = 'top';
     ink.textAlign = 'center';
     ink.fillStyle = '#7d5740';
-    ink.font = 'italic 56px "Instrument Serif", Georgia, serif';
-    ink.fillText($('.postcard-greeting').textContent, 500, 725, 860);
+    ink.font = 'italic 51px "Instrument Serif", Georgia, serif';
+    ink.fillText($('.postcard-greeting').textContent, 500, 746, 860);
     ink.fillStyle = '#364b40';
-    ink.font = '175px "Instrument Serif", Georgia, serif';
-    ink.fillText($('.postcard-name').textContent, 500, 800, 860);
+    ink.font = '148px "Instrument Serif", Georgia, serif';
+    ink.fillText($('.postcard-name').textContent, 500, 813, 860);
     ink.fillStyle = '#46392d';
     ink.font = '36px Georgia, serif';
     $$('.postcard-wish span').forEach((line, index) => {
