@@ -41,6 +41,7 @@ const starMessages = [
   }
 ];
 const stars = $$('[data-star]');
+const discoveredStars = new Set();
 stars.forEach((button, index) => {
   button.addEventListener('click', () => {
     const message = starMessages[index];
@@ -48,6 +49,13 @@ stars.forEach((button, index) => {
     $('#star-title').textContent = message.title;
     $('#star-note').textContent = message.note;
     $('.star-map').dataset.lit = String(index);
+    discoveredStars.add(index);
+    button.classList.add('star-discovered');
+    $('[data-constellation="' + index + '"]').classList.add('constellation-drawn');
+    const complete = discoveredStars.size === stars.length;
+    $('.star-map').classList.toggle('constellation-complete', complete);
+    $('.constellation-status').textContent = complete ? 'Gratitud, ánimo y fe. Las tres estrellas encendidas.' : discoveredStars.size + ' de 3 estrellas descubiertas.';
+    $('.constellation-finale').hidden = !complete;
     selectButton(stars, index);
     button.classList.remove('star-burst');
     void button.offsetWidth;
@@ -126,6 +134,9 @@ function showPhoto(index) {
   const memory = photos[photoIndex];
   const button = photoButtons[photoIndex];
   photo.src = button.querySelector('img').src;
+  $('.print-echo-left img').src = photoButtons[cycle(photoIndex - 1, photos.length)].querySelector('img').src;
+  $('.print-echo-right img').src = photoButtons[cycle(photoIndex + 1, photos.length)].querySelector('img').src;
+  photo.style.setProperty('--print-angle', (photoIndex % 2 ? .85 : -.85) + 'deg');
   $('.stage-wrap').style.setProperty('--album-image', 'url("' + photo.src + '")');
   photo.alt = memory.alt;
   $('#photo-title').textContent = button.getAttribute('aria-label');
@@ -506,6 +517,10 @@ function prepareTitle(title, byLetter) {
 
 $('.welcome-link').addEventListener('click', () => {
   $('.letter-envelope').open = true;
+});
+$$('.paper > p').forEach((paragraph, index) => paragraph.style.setProperty('--paragraph', String(index)));
+$('.letter-envelope').addEventListener('toggle', (event) => {
+  $('.letter-section').classList.toggle('letter-reading', event.currentTarget.open);
 });
 
 prepareTitle($('h1'), true);

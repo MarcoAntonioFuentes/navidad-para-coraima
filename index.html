@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261209-luz">
-  <script defer src="navidad.js?v=20261209-luz"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261209-constelacion">
+  <script defer src="navidad.js?v=20261209-constelacion"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" loop></audio>
@@ -91,6 +91,8 @@
         </div>
         <div class="stage-wrap">
           <button class="stage" type="button" aria-label="Ver foto en grande" aria-haspopup="dialog">
+            <span class="print-echo print-echo-left" aria-hidden="true"><img src="recuerdo-7.jpg" alt="" loading="lazy"></span>
+            <span class="print-echo print-echo-right" aria-hidden="true"><img src="recuerdo-2.jpg" alt="" loading="lazy"></span>
             <img id="photo" src="recuerdo-1.jpg" alt="Retrato al sol en un parque">
             <span class="expand" aria-hidden="true">⤢</span>
           </button>
@@ -120,6 +122,7 @@
   <section id="estrellas" class="section starlight" aria-labelledby="stars-title">
     <div class="wrap stars-layout">
       <div class="star-map reveal" role="group" aria-label="Tres estrellas con mensajes">
+        <svg class="constellation" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path data-constellation="0" pathLength="1" d="M18 16 Q59 4 92 41"/><path data-constellation="1" pathLength="1" d="M92 41 Q92 80 25 84"/><path data-constellation="2" pathLength="1" d="M25 84 Q-6 56 18 16"/><g class="constellation-points"><circle cx="49" cy="13" r=".6"/><circle cx="78" cy="27" r=".7"/><circle cx="82" cy="66" r=".6"/><circle cx="54" cy="81" r=".8"/><circle cx="11" cy="61" r=".7"/><circle cx="10" cy="37" r=".6"/></g></svg>
         <div class="star-orbit" aria-hidden="true"></div>
         <div class="star-orbit orbit-dashed" aria-hidden="true"></div>
         <div class="star-halo" aria-hidden="true"></div>
@@ -134,6 +137,7 @@
           <h3 id="star-title">Tres estrellas para ti</h3>
           <p id="star-note">Toca una estrella para leer su mensaje.</p>
         </div>
+        <div class="constellation-progress" aria-live="polite" aria-atomic="true"><p class="constellation-status">Descubre las tres estrellas.</p><p class="constellation-finale" hidden>Que no te falten motivos para agradecer, fuerzas para seguir y fe para confiar.</p></div>
       </div>
     </div>
   </section>
@@ -150,7 +154,9 @@
         <summary class="envelope-control">
           <span class="envelope-stage" aria-hidden="true">
             <span class="envelope-lining"></span>
+            <span class="envelope-peek">Una Navidad llena de paz.</span>
             <span class="envelope-pocket"></span>
+            <svg class="envelope-branch" viewBox="0 0 120 120" focusable="false"><path d="M17 103 Q41 71 97 22 M42 77 Q19 72 22 57 Q38 55 47 72 M58 60 Q44 43 51 32 Q65 36 65 53 M69 52 Q88 51 97 38 Q82 33 73 45 M36 84 Q61 91 72 80 Q61 67 44 77 M81 39 Q74 22 81 13 Q93 18 89 30"/></svg>
             <span class="envelope-flap"></span>
             <span class="envelope-seal">C</span>
             <span class="envelope-address">Para Coraima</span>
@@ -212,6 +218,7 @@
         </div>
       </div>
       <div class="verse-book reveal">
+        <span class="verse-ribbon" aria-hidden="true">✧</span>
         <span class="quote-mark" aria-hidden="true">“</span>
         <div class="verse-page" aria-live="polite" aria-atomic="true">
           <blockquote id="verse-text">«Porque en mis ojos fuiste de grande estima, fuiste honorable, y yo te amé […]»</blockquote>
