@@ -70,42 +70,68 @@ stars.forEach((button, index) => {
 
 const soundButton = $('.sound-button');
 const christmasSong = $('#christmas-song');
+const musicControls = [soundButton, $('.journey-sound')];
+const musicStartEvents = ['pointerup', 'touchend', 'click', 'keydown'];
+let autoStartArmed = true;
 christmasSong.volume = .55;
 
 function updateMusicControl() {
   const playing = !christmasSong.paused;
-  for (const control of [soundButton, $('.journey-sound')]) {
+  for (const control of musicControls) {
     control.setAttribute('aria-pressed', String(playing));
+    control.setAttribute('aria-label', playing ? 'Pausar música de Navidad' : 'Reproducir música de Navidad');
     control.title = playing ? 'Pausar En Lo Alto Gloria' : 'Reproducir En Lo Alto Gloria';
   }
 }
 
 function playChristmasSong() {
   christmasSong.play().catch((error) => {
-    if (error.name === 'NotAllowedError' || error.name === 'AbortError') return;
-    soundButton.title = 'No se pudo reproducir la canción. Inténtalo de nuevo.';
+    if (error.name === 'AbortError') return;
+    if (error.name === 'NotAllowedError') {
+      if (autoStartArmed) musicControls.forEach((control) => { control.title = 'Toca la página para escuchar En Lo Alto Gloria'; });
+      return;
+    }
+    musicControls.forEach((control) => { control.title = 'No se pudo reproducir la canción. Inténtalo de nuevo.'; });
   });
 }
 
-function playOnFirstClick(event) {
-  if (!event.isTrusted || event.target.closest('.sound-button, .journey-sound')) return;
+function tryAutoStart() {
+  if (autoStartArmed && !document.hidden) playChristmasSong();
+}
+
+function playOnFirstGesture(event) {
+  if (!autoStartArmed || !event.isTrusted || event.target.closest?.('.sound-button, .journey-sound')) return;
+  if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey || ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(event.key))) return;
   playChristmasSong();
 }
 
-document.addEventListener('click', playOnFirstClick, true);
+function disarmAutoStart() {
+  autoStartArmed = false;
+  christmasSong.autoplay = false;
+  for (const type of musicStartEvents) document.removeEventListener(type, playOnFirstGesture, true);
+  christmasSong.removeEventListener('canplay', tryAutoStart);
+  window.removeEventListener('pageshow', tryAutoStart);
+  document.removeEventListener('visibilitychange', tryAutoStart);
+}
+
+for (const type of musicStartEvents) document.addEventListener(type, playOnFirstGesture, {capture: true, passive: true});
+christmasSong.addEventListener('canplay', tryAutoStart);
+window.addEventListener('pageshow', tryAutoStart);
+document.addEventListener('visibilitychange', tryAutoStart);
 christmasSong.addEventListener('play', () => {
-  document.removeEventListener('click', playOnFirstClick, true);
+  disarmAutoStart();
   updateMusicControl();
 });
 christmasSong.addEventListener('pause', updateMusicControl);
-for (const control of [soundButton, $('.journey-sound')]) {
+for (const control of musicControls) {
   control.addEventListener('click', () => {
-    document.removeEventListener('click', playOnFirstClick, true);
+    disarmAutoStart();
     if (christmasSong.paused) playChristmasSong();
     else christmasSong.pause();
   });
 }
-playChristmasSong();
+updateMusicControl();
+tryAutoStart();
 
 const photos = [
   { alt: 'Retrato al sol en un parque', note: 'Que nunca falten los días en los que puedas salir, respirar y disfrutar del sol.' },
