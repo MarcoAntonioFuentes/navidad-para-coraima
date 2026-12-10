@@ -153,6 +153,7 @@ let photoIndex = 0;
 function updateViewer() {
   viewerImage.src = photo.src;
   viewerImage.alt = photo.alt;
+  $('#viewer-count').textContent = 'Foto ' + (photoIndex + 1) + ' de ' + photos.length;
   $('#viewer-caption').textContent = $('#photo-title').textContent;
 }
 
@@ -251,32 +252,39 @@ for (const scope of ['photo', 'viewer']) {
   $('#' + scope + '-prev').addEventListener('click', () => choosePhoto(photoIndex - 1));
   $('#' + scope + '-next').addEventListener('click', () => choosePhoto(photoIndex + 1));
 }
-let touchStart;
-let didSwipe = false;
-photoStage.addEventListener('pointerdown', (event) => {
-  didSwipe = false;
-  if (event.pointerType !== 'touch' || !event.isPrimary) return;
-  touchStart = { x: event.clientX, y: event.clientY };
-});
-photoStage.addEventListener('pointercancel', () => { touchStart = undefined; });
-photoStage.addEventListener('pointerup', (event) => {
-  if (event.pointerType !== 'touch' || !event.isPrimary || !touchStart) return;
-  const horizontal = event.clientX - touchStart.x;
-  const vertical = event.clientY - touchStart.y;
-  touchStart = undefined;
-  if (Math.abs(horizontal) < 48 || Math.abs(horizontal) < Math.abs(vertical) * 1.4) return;
-  didSwipe = true;
-  choosePhoto(photoIndex + (horizontal < 0 ? 1 : -1));
-});
-photoStage.addEventListener('click', (event) => {
-  if (didSwipe && event.detail > 0) {
-    didSwipe = false;
-    return;
-  }
+function enablePhotoSwipe(surface, onTap) {
+  let start;
+  let swiped = false;
+
+  surface.addEventListener('pointerdown', (event) => {
+    swiped = false;
+    start = event.pointerType === 'touch' && event.isPrimary
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
+  });
+  surface.addEventListener('pointercancel', () => { start = null; });
+  surface.addEventListener('pointerup', (event) => {
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    swiped = true;
+    choosePhoto(photoIndex + (dx < 0 ? 1 : -1));
+  });
+  if (onTap) surface.addEventListener('click', (event) => {
+    if (!swiped || event.detail === 0) onTap();
+    swiped = false;
+  });
+}
+
+enablePhotoSwipe(photoStage, () => {
   if (albumInterval !== undefined) stopAlbum();
   updateViewer();
+  photoStage.focus({ preventScroll: true });
   viewer.showModal();
 });
+enablePhotoSwipe($('.viewer-mount'));
 viewer.addEventListener('click', (event) => {
   if (event.target !== viewer) return;
   const box = viewer.getBoundingClientRect();
@@ -717,7 +725,9 @@ $('.read-letter').addEventListener('click', () => {
   paper.setAttribute('aria-label', 'Carta de Marco para Coraima');
   paper.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
   $('.reader-content').replaceChildren(paper);
+  $('.read-letter').focus({ preventScroll: true });
   letterReader.showModal();
+  letterReader.scrollTop = 0;
 });
 letterReader.addEventListener('close', () => $('.reader-content').replaceChildren());
 letterReader.addEventListener('click', (event) => {

@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261210-luces">
-  <script defer src="navidad.js?v=20261210-luces"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261210-lectura">
+  <script defer src="navidad.js?v=20261210-lectura"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" autoplay loop></audio>
@@ -72,7 +72,7 @@
         <p class="kicker">Para Coraima</p>
         <h2 id="welcome-title">Un saludo <em>de Navidad</em></h2>
         <p>Reuní algunas fotos, unos versículos y una carta para desearte una linda Navidad.</p>
-        <a class="welcome-link" href="#carta">Leer tu carta <span aria-hidden="true">↗</span></a>
+        <a class="welcome-link" href="#letter-title">Leer tu carta <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -325,9 +325,18 @@
 <footer><div class="wrap footer-layout"><p>Feliz Navidad, Coraima <span aria-hidden="true">✦</span> Marco</p><a href="#inicio">Volver al inicio ↑</a></div></footer>
 <dialog class="letter-reader" aria-label="Carta de Navidad para Coraima"><form method="dialog" class="reader-toolbar"><span>Navidad · De Marco para Coraima</span><button type="submit" class="reader-close" aria-label="Cerrar lectura" autofocus>×</button></form><div class="reader-content"></div></dialog>
 <dialog class="viewer" aria-label="Foto en grande">
-  <form method="dialog"><button type="submit" class="round viewer-close" aria-label="Cerrar foto">×</button></form>
-  <figure><img id="viewer-image" alt=""><figcaption id="viewer-caption"></figcaption></figure>
-  <div class="viewer-controls"><button type="button" class="round" id="viewer-prev" aria-label="Foto anterior">←</button><button type="button" class="round" id="viewer-next" aria-label="Siguiente foto">→</button></div>
+  <form method="dialog" class="viewer-bar">
+    <span class="viewer-counter" id="viewer-count"></span>
+    <button type="submit" class="round viewer-close" aria-label="Cerrar foto" autofocus>×</button>
+  </form>
+  <figure>
+    <div class="viewer-mount"><img id="viewer-image" alt="" draggable="false"></div>
+    <figcaption class="viewer-controls">
+      <button type="button" class="round" id="viewer-prev" aria-label="Foto anterior">←</button>
+      <span id="viewer-caption" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" class="round" id="viewer-next" aria-label="Siguiente foto">→</button>
+    </figcaption>
+  </figure>
 </dialog>
 </body>
 </html>
