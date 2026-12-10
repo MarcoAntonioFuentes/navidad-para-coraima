@@ -301,6 +301,7 @@ valueButtons.forEach((button, index) => {
     note.textContent = wishes[index];
     selectButton(valueButtons, index);
     const scaleArt = $('.scale-art');
+    scaleArt.dataset.emphasis = String(index);
     scaleArt.classList.remove('value-engaged');
     void scaleArt.offsetWidth;
     scaleArt.classList.add('value-engaged');
@@ -484,6 +485,7 @@ for (let index = 0; index < 12; index += 1) {
   mote.style.setProperty('--mote-delay', -(index * .43) + 's');
   $('.tree-motes').append(mote);
 }
+const litOrnaments = new Set();
 treeOrnaments.forEach((ornament) => {
   ornament.addEventListener('click', () => {
     const lit = ornament.getAttribute('aria-pressed') !== 'true';
@@ -493,14 +495,15 @@ treeOrnaments.forEach((ornament) => {
       void ornament.offsetWidth;
       ornament.classList.add('ornament-wake');
     }
-    const illuminated = treeOrnaments.filter((item) => item.getAttribute('aria-pressed') === 'true');
-    const current = lit ? ornament : illuminated.at(-1);
+    if (lit) litOrnaments.add(ornament);
+    else litOrnaments.delete(ornament);
+    const current = [...litOrnaments].at(-1);
     const [title, wish] = current ? treeWishes[Number(current.dataset.wish)] : ['Para el año que viene', ''];
-    $('.tree-count').textContent = illuminated.length + ' de 3 luces encendidas';
+    $('.tree-count').textContent = litOrnaments.size + ' de 3 luces encendidas';
     $('.tree-wish-title').textContent = title;
     $('.tree-wish-text').textContent = wish;
-    treeScene.classList.toggle('tree-lit', illuminated.length === treeOrnaments.length);
-    $('.tree-finale').hidden = illuminated.length !== treeOrnaments.length;
+    treeScene.classList.toggle('tree-lit', litOrnaments.size === treeOrnaments.length);
+    $('.tree-finale').hidden = litOrnaments.size !== treeOrnaments.length;
     animateChange($('.wish-tree-note'));
   });
 });

@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navidad.css?v=20261210-album">
-  <script defer src="navidad.js?v=20261210-album"></script>
+  <link rel="stylesheet" href="navidad.css?v=20261210-luces">
+  <script defer src="navidad.js?v=20261210-luces"></script>
 </head>
 <body>
 <audio id="christmas-song" src="en-lo-alto-gloria.mp3" preload="auto" autoplay loop></audio>
@@ -184,7 +184,7 @@
 
   <section class="section vocation" id="vocacion">
     <div class="wrap vocation-layout">
-      <div class="scale-art reveal" aria-hidden="true">
+      <div class="scale-art reveal" data-emphasis="0" aria-hidden="true">
         <div class="orbit"></div><div class="orbit orbit-inner"></div>
         <div class="scale"><span class="scale-post"></span><span class="scale-foot"></span><span class="scale-pivot"></span><span class="beam"><span class="pan pan-left"></span><span class="pan pan-right"></span></span></div>
         <div class="justice-books"><span data-law-book="0" class="law-book-lit">Justicia</span><span data-law-book="1">Sabiduría</span><span data-law-book="2">Compasión</span></div>
@@ -194,7 +194,9 @@
         <p class="kicker">Tu camino en Derecho</p>
         <h2>Que tu voz <em>sirva a otros</em></h2>
         <p>Coraima, deseo que encuentres en el Derecho una forma de poner tus conocimientos al servicio de quienes necesitan ser escuchados.</p>
-        <div class="values" aria-label="Deseos para tu carrera">
+      </div>
+      <div class="vocation-choice reveal">
+        <div class="values" role="group" aria-label="Deseos para tu carrera">
           <button type="button" data-value="0" aria-pressed="true">Justicia</button>
           <button type="button" data-value="1" aria-pressed="false">Sabiduría</button>
           <button type="button" data-value="2" aria-pressed="false">Compasión</button>
@@ -250,7 +252,11 @@
           <button class="tree-ornament" type="button" data-wish="0" aria-pressed="false" aria-label="Paz"><span aria-hidden="true">✧</span></button>
           <button class="tree-ornament" type="button" data-wish="1" aria-pressed="false" aria-label="Valentía"><span aria-hidden="true">✦</span></button>
           <button class="tree-ornament" type="button" data-wish="2" aria-pressed="false" aria-label="Alegría"><span aria-hidden="true">✧</span></button>
-          <span class="tree-lights" aria-hidden="true"></span>
+          <span class="tree-lights" aria-hidden="true">
+            <span class="tree-strand"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tree-strand"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tree-strand"><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
           <span class="tree-motes" aria-hidden="true"></span>
         </div>
       </div>

@@ -125,16 +125,56 @@ h1{font-size:clamp(7rem,15vw,15rem);letter-spacing:-.065em;line-height:.72;margi
 .orbit-inner{inset:11%;border-style:dashed;animation:orbit 36s linear infinite}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .orbit-star{position:absolute;top:4%;left:71%;font-size:2.5rem;animation:shimmer 6s infinite alternate}
-.scale{position:relative;width:68%;height:62%}
-.scale-post,.scale-foot,.scale-pivot,.beam,.pan{position:absolute;background:currentColor;border-radius:30px}
-.scale-post{width:3px;left:50%;top:8%;bottom:12%}
-.scale-foot{width:44%;height:3px;left:28%;bottom:12%}
-.scale-pivot{width:12px;height:12px;left:50%;top:22%;transform:translate(-39%,-37%);box-shadow:0 0 15px #ebc085}
-.beam{height:3px;width:83%;left:9%;top:22%;animation:balance 8s ease-in-out infinite alternate}
-@keyframes balance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.pan{width:28%;height:15px;top:clamp(35px,7vw,82px);background:#e6b772;border-radius:0 0 50% 50%}
-.pan::before{content:"";position:absolute;left:8%;bottom:80%;width:84%;height:clamp(35px,7vw,82px);background:linear-gradient(70deg,transparent 48%,currentColor 49%,currentColor 51%,transparent 52%) right/50% 100% no-repeat,linear-gradient(-70deg,transparent 48%,currentColor 49%,currentColor 51%,transparent 52%) left/50% 100% no-repeat}
-.pan-left{left:-13%}.pan-right{right:-13%}
+/* Brass beam and suspended pans share an angle so gravity keeps the bowls level. */
+@property --beam-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
+.scale{
+  --brass:linear-gradient(90deg,#85582e,#e8bd79 25%,#fff0c1 42%,#bd8a4b 68%,#78532f);
+  position:absolute;left:16%;right:16%;top:14%;height:58%
+}
+.scale-post,.scale-foot,.scale-pivot,.beam,.pan{position:absolute}
+.scale-post{
+  left:48.8%;width:2.4%;top:9%;bottom:3%;border-radius:45% 45% 10% 10%;
+  background:var(--brass);box-shadow:1px 0 2px #170e0a99
+}
+.scale-post::before{
+  content:"";position:absolute;left:-32%;width:164%;height:9%;bottom:8%;
+  border-block:2px solid #f4d59b;border-radius:20%;background:var(--brass)
+}
+.scale-post::after{
+  content:"";position:absolute;left:50%;top:-9%;width:180%;aspect-ratio:1;
+  translate:-50% 0;rotate:45deg;border:1px solid #e5c083;background:var(--brass)
+}
+.scale-foot{
+  bottom:0;left:26%;width:48%;height:9%;
+  clip-path:polygon(0 100%,1% 77%,11% 74%,15% 56%,29% 50%,41% 31%,44% 0,56% 0,59% 31%,71% 50%,85% 56%,89% 74%,99% 77%,100% 100%);
+  background:linear-gradient(#eed39b,#ae7c46 40%,#edcf94 61%,#926536 80%,#e7c590)
+}
+.beam{
+  width:76%;left:12%;height:2.8%;top:22%;border-radius:50%;
+  background:linear-gradient(#ffe7ad,#ca9959 60%,#75512e);box-shadow:0 1px 3px #21131b66;
+  transform-origin:center;transform:rotate(var(--beam-angle));animation:balance 7s ease-in-out infinite alternate
+}
+@keyframes balance{from{--beam-angle:-3deg}to{--beam-angle:3deg}}
+.scale-pivot{
+  z-index:1;left:50%;top:23.4%;translate:-50% -50%;width:7%;aspect-ratio:1;
+  border-radius:50%;border:2px solid #e4bf84;background:radial-gradient(circle at 34% 30%,#fff0b7,#c49350 48%,#805531 70%);
+  box-shadow:0 1px 3px #422724
+}
+.pan{
+  width:34%;height:clamp(38px,6.9vw,86px);top:45%;translate:-50% 0;
+  transform-origin:50% 0;transform:rotate(calc(0deg - var(--beam-angle)))
+}
+.pan-left{left:0}.pan-right{left:100%}
+.pan::before{
+  content:"";position:absolute;inset:0 2% 15%;background:linear-gradient(90deg,#b88a51,#ffe5aa 48%,#b08450);
+  clip-path:polygon(49% 0,51% 0,100% 100%,97% 100%,50% 4%,3% 100%,0 100%)
+}
+.pan::after{
+  content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:18%;
+  border-radius:5% 5% 50% 50% / 12% 12% 95% 95%;border-top:2px solid #f7dba5;
+  background:linear-gradient(105deg,#8d6237,#d8b072 30%,#f1cf90 44%,#ba8d51 67%,#846038);
+  transition:filter .35s
+}
 .scriptures{background:linear-gradient(120deg,#f9f3e9,#ebdfca);color:var(--ink)}
 .scripture-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(35px,7vw,95px);align-items:center}
 .scripture-intro .kicker{color:#734539;margin-bottom:13px}
@@ -617,22 +657,45 @@ footer{padding:24px 0;background:#151611;font-size:.83rem}
 .tree-ornament[data-wish="0"]{left:47%;top:35%}
 .tree-ornament[data-wish="1"]{left:60%;top:53%;--ornament-depth:39px}
 .tree-ornament[data-wish="2"]{left:38%;top:72%;--ornament-depth:52px}
-.tree-lights{
-  background:
-    radial-gradient(circle at 55% 28%,#fff6bc 0 2px,#ffbd7369 3px,transparent 14px),
-    radial-gradient(circle at 41% 43%,#fff2b7 0 2px,#ffbd735e 3px,transparent 14px),
-    radial-gradient(circle at 56% 43%,#ffe7ad 0 2px,#ffbd735d 3px,transparent 13px),
-    radial-gradient(circle at 37% 57%,#fff1c5 0 2px,#ffbd735e 3px,transparent 16px),
-    radial-gradient(circle at 51% 61%,#ffe7a7 0 2px,#ffbd735e 3px,transparent 14px),
-    radial-gradient(circle at 63% 66%,#fff2b7 0 2px,#ffbd735e 3px,transparent 15px),
-    radial-gradient(circle at 51% 77%,#fff6c7 0 2px,#ffbd735e 3px,transparent 14px),
-    radial-gradient(circle at 68% 79%,#ffe7ad 0 2px,#ffbd735e 3px,transparent 14px),
-    radial-gradient(circle at 43% 82%,#fff3c6 0 2px,#ffbd735e 3px,transparent 16px);
-  opacity:0;transform:translateZ(13px);transition:opacity .7s;
+.tree-lights{transform:translateZ(12px)}
+.tree-strand{
+  position:absolute;left:var(--strand-x);top:var(--strand-y);width:var(--strand-w);height:9%;
+  pointer-events:none;opacity:0;transition:opacity .4s
 }
-.tree-lit .tree-lights{opacity:.95;animation:tree-twinkle 2.7s .7s ease-in-out infinite alternate}
-@keyframes tree-twinkle{from{opacity:.95}to{opacity:.49}}
-.motion-off .tree-lit .tree-lights,.motion-off .tree-lit .tree-crown{animation:none}
+.tree-strand:nth-child(1){--strand-x:37%;--strand-y:30%;--strand-w:23%}
+.tree-strand:nth-child(2){--strand-x:30%;--strand-y:48%;--strand-w:37%}
+.tree-strand:nth-child(3){--strand-x:24%;--strand-y:66%;--strand-w:51%}
+.tree-strand::before{
+  content:"";position:absolute;inset:-40% 0 9%;border-bottom:1px solid #ffdc9c88;
+  border-radius:0 0 50% 50%;filter:drop-shadow(0 0 2px #e7b97180)
+}
+.tree-strand i{
+  position:absolute;left:var(--bulb-x);top:var(--bulb-y);translate:-50% -50%;
+  width:clamp(3px,.6vw,6px);aspect-ratio:1;border-radius:50%;background:#fff8d8;
+  box-shadow:0 0 4px 1px #ffd58e,0 0 12px 3px #efb464aa;opacity:0;
+  transition:opacity .32s
+}
+.tree-strand i:nth-child(1){--bulb-x:4%;--bulb-y:52%;--delay:180ms}
+.tree-strand i:nth-child(2){--bulb-x:24%;--bulb-y:82%;--delay:85ms}
+.tree-strand i:nth-child(3){--bulb-x:50%;--bulb-y:90%;--delay:0ms}
+.tree-strand i:nth-child(4){--bulb-x:76%;--bulb-y:82%;--delay:95ms}
+.tree-strand i:nth-child(5){--bulb-x:96%;--bulb-y:52%;--delay:195ms}
+[data-wish="0"][aria-pressed="true"] ~ .tree-lights .tree-strand:nth-child(1),
+[data-wish="1"][aria-pressed="true"] ~ .tree-lights .tree-strand:nth-child(2),
+[data-wish="2"][aria-pressed="true"] ~ .tree-lights .tree-strand:nth-child(3){opacity:1;--bulb-on:1}
+.tree-strand i{opacity:var(--bulb-on,0);transition-delay:var(--delay)}
+/* On the middle and lower branches the touched ornament is nearer one end. */
+.tree-strand:nth-child(2) i:nth-child(1){--delay:240ms}
+.tree-strand:nth-child(2) i:nth-child(2){--delay:160ms}
+.tree-strand:nth-child(2) i:nth-child(3){--delay:80ms}
+.tree-strand:nth-child(2) i:nth-child(4){--delay:0ms}
+.tree-strand:nth-child(2) i:nth-child(5){--delay:65ms}
+.tree-strand:nth-child(3) i:nth-child(1){--delay:70ms}
+.tree-strand:nth-child(3) i:nth-child(2){--delay:0ms}
+.tree-strand:nth-child(3) i:nth-child(3){--delay:80ms}
+.tree-strand:nth-child(3) i:nth-child(4){--delay:160ms}
+.tree-strand:nth-child(3) i:nth-child(5){--delay:240ms}
+.motion-off .tree-lit .tree-crown{animation:none}
 .wish-tree-note{
   grid-area:note;min-height:180px;border-top:1px solid #e2ba7d68;padding:20px 0 0;
 }
@@ -846,9 +909,13 @@ html:has(.letter-reader[open]),html:has(.viewer[open]){overflow:hidden;scrollbar
 .justice-books>span:nth-child(2){background-color:#69513a;margin-left:-3%;margin-right:3%}
 .justice-books>span:nth-child(3){background-color:#273b32}
 .justice-books>span.law-book-lit{border-color:#f4d49c;box-shadow:0 0 18px #edc98c2e,2px 3px 0 #1d121666;color:#fff0d7}
-.scale-art.value-engaged .beam{animation:scale-settle 1.5s cubic-bezier(.3,.65,.25,1) both}
-@keyframes scale-settle{0%{transform:rotate(-7deg)}28%{transform:rotate(5deg)}52%{transform:rotate(-3deg)}76%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
-.motion-off .scale-art.value-engaged .beam{animation:none;transform:none}
+.scale-art.value-engaged .beam{animation:scale-settle 1.35s ease-in-out both}
+@keyframes scale-settle{
+  0%{--beam-angle:0deg}24%{--beam-angle:var(--impulse,-7deg)}
+  52%{--beam-angle:calc(var(--impulse,-7deg) * -.47)}
+  76%{--beam-angle:calc(var(--impulse,-7deg) * .18)}100%{--beam-angle:0deg}
+}
+.motion-off .beam,.motion-off .scale-art.value-engaged .beam{animation:none;--beam-angle:0deg}
 .verse-keepsake{margin-top:19px;padding-top:18px;border-top:1px dashed #a780555c}
 .save-verse{display:inline-flex;min-height:46px;align-items:center;padding:0 16px;background:linear-gradient(145deg,#3a5440,#233c2e);color:#fff0d7;border:1px solid #304a36;border-radius:3px;font-size:.875rem;font-weight:600;box-shadow:inset 0 1px 0 #fff5d424,0 3px 10px #273c2414;transition:background .2s,translate .2s}
 .save-verse:hover{background:linear-gradient(145deg,#44634b,#2b4837);translate:0 -1px}
@@ -1147,4 +1214,50 @@ footer{padding-block:30px 40px}
   .album-card{padding:28px 26px;min-height:0}
   .stage{height:clamp(300px,75vw,440px)}
   .stage #photo,.stage .departing-print{max-width:90%}
+}
+
+/* The instrument and its volumes form one engraved bookplate. */
+.vocation-layout{
+  grid-template-areas:"instrument intro" "instrument choices";
+  grid-template-rows:auto auto;row-gap:18px
+}
+.scale-art{
+  grid-area:instrument;width:100%;align-self:center;isolation:isolate;
+  border-radius:48% 48% 5px 5px / 27% 27% 5px 5px;border:1px solid #cba5718c;
+  background:radial-gradient(ellipse at 50% 36%,#895b4742,transparent 55%),
+    repeating-linear-gradient(120deg,#f8d69704 0 1px,transparent 1px 5px),#34282a;
+  box-shadow:inset 0 0 0 5px #36272a,inset 0 0 0 6px #be9a6c70,0 13px 28px #1b10173d
+}
+.vocation-copy{grid-area:intro;align-self:end}
+.vocation-choice{grid-area:choices;align-self:start}
+.vocation-choice .values{margin:0}
+.vocation-choice .value-note{
+  margin:18px 0 0;border-left:1px solid #cca16a;padding-left:16px;color:#f7dfba;
+  font:italic clamp(1.2rem,1.7vw,1.52rem)/1.48 var(--serif);min-height:3.1em;max-width:43ch
+}
+.scale-art .orbit{inset:10% 10% 13%;border-color:#c89d6542}
+.scale-art .orbit-inner{inset:14% 14% 17%;border-style:dotted;border-color:#d6ad7060;animation:none}
+.scale-art .orbit-star{top:3%;left:50%;translate:-50% 0;font-size:clamp(20px,3vw,37px)}
+.justice-books{top:72%;bottom:7%;left:20%;right:20%;gap:0;rotate:0deg;grid-template-rows:repeat(3,minmax(0,1fr))}
+.justice-books>span{
+  position:relative;display:grid;place-items:center;min-height:0;padding:0 12%;border-radius:5px 3px 3px 5px;
+  background-image:linear-gradient(90deg,transparent 6%,#d2ae7466 6% 6.6%,transparent 6.6% 8%,#d2ae7455 8% 8.5%,transparent 8.5% 90%,#d2ae7455 90% 91%,transparent 91%);
+  transition:translate .45s,border-color .35s,box-shadow .35s
+}
+.justice-books>span.law-book-lit{translate:3% 0;color:#fff3d7;box-shadow:inset 0 0 16px #edc98c24,0 2px 4px #1b151599}
+.scale-art[data-emphasis="1"]{--impulse:3deg}
+.scale-art[data-emphasis="2"]{--impulse:7deg}
+.scale-art[data-emphasis="0"] .pan-left::after,
+.scale-art[data-emphasis="1"] .scale-pivot,
+.scale-art[data-emphasis="2"] .pan-right::after{filter:brightness(1.15) drop-shadow(0 0 6px #f4cc7d88)}
+.tree-backdrop{box-shadow:0 0 0 4px #1b2b24,0 0 0 5px #b3956457,0 20px 45px #0b19158c}
+.tree-backdrop::after{content:"";position:absolute;inset:7px;border:1px solid #e1c58961;border-radius:inherit;pointer-events:none}
+.wish-tree-scene img{filter:brightness(.92)}
+.wish-tree-scene.tree-lit img{filter:brightness(1.07) saturate(1.06)}
+@media(max-width:820px){
+  .vocation-layout{grid-template-areas:"intro" "instrument" "choices";gap:24px}
+  .scale-art{width:min(84%,335px)}
+  .vocation-choice .value-note{min-height:3.1em}
+  .values{gap:7px}
+  .values button{min-height:44px}
 }
